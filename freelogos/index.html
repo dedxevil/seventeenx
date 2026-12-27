@@ -1,1 +1,56 @@
-s
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Logos for your business from 17x Studio</title>
+<meta name="description" content="120 logos from 17x Studio, free for your business. Like something? Write to hola@17x.in to get your logo.">
+<meta name="theme-color" content="#4a2e6f">
+<meta property="og:title" content="Free Logos for your business from 17x Studio">
+<meta property="og:description" content="120 logos, free for your business. Like something? Write to hola@17x.in.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://17x.in/freelogos/">
+<link rel="canonical" href="https://17x.in/freelogos/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="freelogos.css">
+<script src="../js/sfx.js" defer></script>
+<script src="../js/art.js" defer></script>
+<script src="../js/common.js" defer></script>
+<script src="freelogos.js" defer></script>
+</head>
+<body class="logospage dark">
+<header class="nav">
+  <a class="mark" href="../" aria-label="17x home"><svg viewBox="50 -4 922 800" aria-hidden="true"><path d="M56 792h229l229-396-87-151H199l86 151zM515 792h229l-59-100H456z"/><path d="M966 0H737L508 397l87 150h228l-86-150zM507 0H278l59 100h229z"/></svg></a>
+  <nav aria-label="Main"><a class="key small" href="../#freelogos">All projects</a></nav>
+  <button class="rocker" id="sound" type="button" role="switch" aria-checked="true" aria-label="Sound"></button>
+</header>
+<main>
+  <section class="intro">
+    <h1 class="flex">Free logos</h1>
+    <div><p>120 logos for your business. Like something? Hit me up on <a href="mailto:hola@17x.in">hola@17x.in</a> to get your logo!</p>
+    <button class="key" id="shuffle" type="button">Shuffle the wall</button></div>
+  </section>
+  <ul class="wall" id="wall" aria-label="Logos"></ul>
+</main>
+<footer class="pay">
+  <h2>Like a logo? Let's discuss.</h2>
+  <div><a class="key big" href="mailto:hola@17x.in?subject=A%20logo%20from%2017x">hola@17x.in</a>
+  <p>If you want to pay me, there's coffee:</p><a class="key" href="https://buymeacoffee.com/17x.in">Buy me a coffee</a></div>
+</footer>
+<dialog class="viewer" id="viewer" aria-labelledby="vName">
+  <button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></svg></button>
+  <div class="v-main"><div class="v-tile"><img id="vImg" width="480" height="480" alt=""></div></div>
+  <div class="v-side">
+    <h2 id="vName"></h2>
+    <div class="mocks" aria-hidden="true"><div class="m-card"><img alt=""><span><i></i><i></i><i></i></span></div><div class="m-phone"><b></b><b></b><img alt=""><b></b></div></div>
+    <p id="vNote"></p>
+    <a class="key" id="vAsk" href="mailto:hola@17x.in">Ask for this logo</a>
+    <div class="v-nav"><button class="key small" id="vPrev" type="button">Previous</button><button class="key small" id="vNext" type="button">Next</button></div>
+  </div>
+</dialog>
+</body>
+</html>
