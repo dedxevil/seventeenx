@@ -1,1 +1,54 @@
-s
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NumSnake - Arithmetic Snake Game</title>
+<meta name="description" content="Arithmetic Snake Game - Navigate through the board avoiding obstacles and towards target!">
+<meta name="theme-color" content="#2fc98b">
+<meta property="og:title" content="NumSnake - Arithmetic Snake Game">
+<meta property="og:description" content="Navigate through the board avoiding obstacles and towards target!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://17x.in/numsnake/">
+<link rel="canonical" href="https://17x.in/numsnake/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="numsnake.css">
+<script src="../js/sfx.js" defer></script>
+<script src="../js/art.js" defer></script>
+<script src="../js/common.js" defer></script>
+<script src="numsnake.js" defer></script>
+</head>
+<body class="snakepage">
+<header class="nav">
+  <a class="mark" href="../" aria-label="17x home"><svg viewBox="50 -4 922 800" aria-hidden="true"><path d="M56 792h229l229-396-87-151H199l86 151zM515 792h229l-59-100H456z"/><path d="M966 0H737L508 397l87 150h228l-86-150zM507 0H278l59 100h229z"/></svg></a>
+  <h1>NumSnake</h1>
+  <nav aria-label="Main"><a class="key small" href="../#numsnake">All projects</a></nav>
+  <button class="rocker" id="sound" type="button" role="switch" aria-checked="true" aria-label="Sound"></button>
+</header>
+<main>
+  <div class="console">
+    <div class="hud">
+      <p><span>Level</span><b id="level">1</b></p>
+      <p><span>Current</span><b id="now">1</b></p>
+      <div class="meter" role="progressbar" aria-label="Progress to target" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p><span>Target</span><b id="goal">0</b></p>
+      <p class="besty"><span>Best level</span><b id="best">1</b></p>
+    </div>
+    <div class="board-wrap" id="wrap">
+      <canvas id="board" tabindex="0" role="application" aria-label="NumSnake board. Arrow keys or W A S D to steer, space to pause."></canvas>
+      <div class="over" id="over"><h2></h2><p></p><button class="key" type="button"></button></div>
+    </div>
+    <div class="under">
+      <p id="tip">Eat numbers to climb to the target. Dodge the crosses, the red walls and your own tail.</p>
+      <div class="dpad"><button type="button" data-d="0,-1" aria-label="Up"></button><button type="button" data-d="-1,0" aria-label="Left"></button><button type="button" data-d="1,0" aria-label="Right"></button><button type="button" data-d="0,1" aria-label="Down"></button></div>
+      <button class="key small" id="pause" type="button">Pause</button>
+    </div>
+  </div>
+  <p class="sr" id="say" aria-live="polite"></p>
+</main>
+</body>
+</html>
