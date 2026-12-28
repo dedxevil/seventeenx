@@ -40,36 +40,32 @@ const spring = 'cubic-bezier(.2,1.7,.4,1)';
   requestAnimationFrame(() => { throwOne(true); throwOne(true); throwOne(true); });
 }
 
-/* 2. Free logos: a slot machine */
+/* 2. Free logos: a slot machine that spins the real collection */
 {
-  const MARKS = [
-    '<circle cx="34" cy="50" r="28"/><circle cx="68" cy="50" r="28" opacity=".55"/>', '<path d="M12 12h36v36H12zM52 52h36v36H52z"/><circle cx="70" cy="30" r="18"/>',
-    '<path d="M50 6c4 28 16 40 44 44-28 4-40 16-44 44-4-28-16-40-44-44 28-4 40-16 44-44z"/>', '<path d="M10 88V12l40 38 40-38v76H68V56L50 74 32 56v32z"/>',
-    '<path d="M50 8a42 42 0 1 0 42 42H70A20 20 0 1 1 50 30z"/><circle cx="76" cy="24" r="14"/>', '<path d="M8 70 50 10l42 60H66L50 46 34 70z"/><path d="M20 78h60v12H20z"/>',
-    '<path d="M10 10h38v80H29a19 19 0 0 1-19-19z"/><path d="M52 10h19a19 19 0 0 1 0 38H52z"/><path d="M52 52h38v19a19 19 0 0 1-19 19H52z"/>', '<path d="M50 92C6 62 4 38 20 22c14-12 26-2 30 8 4-10 16-20 30-8 16 16 14 40-30 70z"/>',
-    '<path d="M8 50a42 42 0 0 1 84 0z"/><path d="M20 58h60a30 30 0 0 1-60 0z"/>'];
-  const WORDS = [['lumo', 60, 900], ['Kolam', 100, 500], ['NILA', 150, 800], ['pico', 130, 300], ['Bajji', 80, 900], ['orbit', 110, 700], ['MINT', 50, 900], ['Tuk', 150, 900], ['fern', 75, 400], ['Dosa', 120, 900]];
-  const PALS = [['#ffdd00', '#4a2e6f'], ['#ff5a5f', '#fff3d6'], ['#c4f5e9', '#0b5b48'], ['#1a3cff', '#fff'], ['#ffc2f4', '#b0126b'], ['#2a1245', '#8be05a'], ['#fff', '#ff5a1f']];
-  const rig = $('#rigLogos'), slot = $('.slot', rig), strips = $$('.strip', rig), lever = $('.lever', rig), knob = $('.lever button', rig), say = $('.sr', rig);
-  const mark = m => `<div class="cell"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${m}</svg></div>`;
-  const word = ([w, wd, wg]) => `<div class="cell" style="font-variation-settings:'wdth' ${wd},'wght' ${wg}">${w}</div>`;
-  let cur = [MARKS[0], WORDS[0]], busy = false, pal = 0;
+  const PALS = [['#ffdd00', '#4a2e6f'], ['#c4f5e9', '#0b5b48'], ['#ffc2f4', '#8f0f57'], ['#8fd2ff', '#2a1245'], ['#fff', '#c42a3c']];
+  const rig = $('#rigLogos'), slot = $('.slot', rig), strips = $$('.strip', rig), lever = $('.lever', rig), knob = $('.lever button', rig), say = $('.sr', rig), link = $('.r1', rig);
+  const src = n => `freelogos/img/${String(n).padStart(3, '0')}.webp`;
+  const FREE = Array.from({ length: LOGOS }, (_, i) => i + 1).filter(n => !SOLD.includes(n)), pool = [...FREE].sort(() => Math.random() - .5).slice(0, 16);
+  const logo = n => `<div class="cell"><img src="${src(n)}" width="480" height="480" alt=""></div>`, num = n => `<div class="cell">${n}</div>`;
+  let cur = pool[0], busy = false, pal = 0;
   const paint = () => { slot.style.setProperty('--p', PALS[pal][0]); slot.style.setProperty('--q', PALS[pal][1]); };
-  const show = () => { strips[0].innerHTML = mark(cur[0]); strips[1].innerHTML = word(cur[1]); };
-  const other = (a, not) => { let v; do v = pick(a); while (v === not); return v; };
-  show(); paint();
+  const show = () => { strips[0].innerHTML = logo(cur); strips[1].innerHTML = num(cur); link.href = 'freelogos/#' + cur; link.setAttribute('aria-label', `Look at logo ${cur}`); };
+  const load = n => { const i = new Image(); i.src = src(n); return i.decode().catch(() => {}); };
+  const warm = new IntersectionObserver(es => { if (es.at(-1).isIntersecting) { warm.disconnect(); pool.forEach(load); } }, { rootMargin: '400px' });
+  warm.observe(rig); show(); paint();
   async function spin() {
     if (busy) return; busy = true; slot.classList.remove('won');
-    const next = [other(MARKS, cur[0]), other(WORDS, cur[1])];
+    let next; do next = pick(FREE); while (next === cur);
+    await Promise.race([load(next), new Promise(r => setTimeout(r, 900))]);
     if (!calm) await Promise.all([0, 1].map(i => {
-      const N = 12 + i * 9, src = i ? WORDS : MARKS, f = i ? word : mark, items = [next[i], ...Array.from({ length: N - 1 }, () => pick(src)), cur[i]];
+      const N = 12 + i * 9, f = i ? num : logo, items = [next, ...Array.from({ length: N - 1 }, () => pick(i ? FREE : pool)), cur];
       strips[i].innerHTML = items.map(f).join('');
       const ms = 850 + i * 650, an = strips[i].animate([{ transform: `translateY(${-N * 100 / (N + 1)}%)` }, { transform: 'translateY(0)' }], { duration: ms, easing: 'cubic-bezier(.25,.6,.25,1.06)' });
       for (let k = 0; k < N; k++) setTimeout(() => SFX.play('reel', i), ms * (1 - Math.pow(1 - k / N, .55)));
       return an.finished.then(() => { SFX.play('stop', i * 2); SFX.buzz(12); });
     }));
-    cur = next; pal = (pal + 1 + Math.random() * (PALS.length - 1) | 0) % PALS.length; show(); paint(); slot.classList.add('won');
-    SFX.play('win'); say.textContent = `New logo: ${cur[1][0]}`; busy = false;
+    cur = next; pal = (pal + 1) % PALS.length; show(); paint(); slot.classList.add('won');
+    SFX.play('win'); say.textContent = `You got logo ${cur}`; busy = false;
   }
   let y0 = 0, pull = 0, dragged = false, notch = 0;
   drag(knob, {

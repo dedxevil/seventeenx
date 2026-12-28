@@ -49,7 +49,7 @@ function drag(el, { start, move, end }) {
 /* Runs a frame loop only while the element is on screen. */
 function whileVisible(el, frame) {
   let id = 0, prev = 0, seen = false;
-  const loop = t => { const dt = Math.min(.05, (t - prev) / 1000 || .016); prev = t; frame(dt, t / 1000); id = requestAnimationFrame(loop); };
+  const loop = t => { const dt = clamp((t - prev) / 1000, .001, .05); prev = t; frame(dt, t / 1000); id = requestAnimationFrame(loop); };
   const sync = () => { const go = seen && !document.hidden; if (go && !id) { prev = performance.now(); id = requestAnimationFrame(loop); } else if (!go && id) { cancelAnimationFrame(id); id = 0; } };
   new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; sync(); }).observe(el);
   document.addEventListener('visibilitychange', sync);

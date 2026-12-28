@@ -1,44 +1,13 @@
-/* Page-wide behaviour: sound switch, button feel, stretchy titles, glassware. */
+/* Homepage only: machine entrances, glassware, social plate. */
+
 
 /* Paste the full profile URLs here to turn the dedrevil plate into links. */
 const SOCIAL = { X: '', Instagram: '' };
 
-/* sound switch */
-{
-  const b = $('#sound'), paint = () => b.setAttribute('aria-checked', SFX.on);
-  const flip = () => { const v = !SFX.on; if (v) { SFX.set(true); SFX.play('rocker', true); } else { SFX.play('rocker', false); setTimeout(() => SFX.set(false), 90); } setTimeout(paint, v ? 0 : 95); };
-  b.addEventListener('click', flip); paint();
-  addEventListener('keydown', e => {
-    if (e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key.toLowerCase() === 'm') flip();
-    if (e.key >= '1' && e.key <= '8') ring($$('#glass button')[e.key - 1], e.key - 1);
-  });
-}
+addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key >= '1' && e.key <= '8') ring($$('#glass button')[e.key - 1], e.key - 1); });
 
 /* projects whose domain does not resolve right now: remove data-down in the HTML to bring the button back */
 $$('a[data-down]').forEach(a => { const s = document.createElement('span'); s.className = 'down'; s.textContent = 'Full site offline for now. This one works.'; a.replaceWith(s); });
-
-/* every key has a press and a release */
-$$('.key').forEach(k => {
-  k.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') SFX.play('hover'); });
-  k.addEventListener('pointerdown', () => { SFX.play('down'); SFX.buzz(8); });
-  k.addEventListener('pointerup', () => SFX.play('up'));
-  k.addEventListener('keydown', e => { if (e.key === 'Enter') SFX.play('down'); });
-});
-
-/* titles squash and stretch around the pointer */
-$$('.flex').forEach(h => {
-  const txt = h.textContent; h.setAttribute('aria-label', txt);
-  h.innerHTML = [...txt].map(c => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-  if (calm) return;
-  const L = $$('span', h); let last = -1;
-  h.addEventListener('pointermove', e => {
-    const r = h.getBoundingClientRect(), x = (e.clientX - r.left) / Math.max(1, L.at(-1).getBoundingClientRect().right - r.left) * L.length;
-    L.forEach((s, i) => { const d = Math.abs(i + .5 - x), w = Math.exp(-d * d / 2.2); s.style.fontVariationSettings = `"wdth" ${72 + w * 78}, "wght" ${620 + w * 280}`; });
-    const n = clamp(x | 0, 0, L.length - 1); if (n !== last) { last = n; SFX.play('fader', n / L.length); }
-  });
-  h.addEventListener('pointerleave', () => { last = -1; L.forEach(s => s.style.fontVariationSettings = ''); });
-});
 
 /* machines drop onto the bench the first time they are seen */
 if (!calm) {
